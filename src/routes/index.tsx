@@ -117,7 +117,7 @@ function Index() {
               { icon: Snowflake, t: "Instalação completa", d: "Linha frigorífica, isolamento, painéis, evaporadores e condensadores." },
               { icon: Award, t: "Manutenção preventiva", d: "Rotinas que geram contratos mensais recorrentes com clientes fixos." },
               { icon: TrendingUp, t: "Diagnóstico avançado", d: "Identificação rápida de falhas em sistemas comerciais e industriais." },
-              { icon: ShieldCheck, t: "Segurança e normas", d: "NR-36, manuseio de gases e procedimentos para trabalhos em baixa temperatura." },
+              
               { icon: DollarSign, t: "Precificação", d: "Como orçar, fechar contratos e cobrar o valor justo pelo seu trabalho." },
             ].map((m) => (
               <div key={m.t} className="group rounded-2xl border border-border bg-card p-6 shadow-card transition hover:-translate-y-1 hover:border-primary/50">
