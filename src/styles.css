@@ -150,3 +150,34 @@
     color: var(--color-foreground);
   }
 }
+
+@theme inline {
+  --color-frost: var(--frost);
+  --color-ice: var(--ice);
+  --color-cold-deep: var(--cold-deep);
+  --font-display: 'Oswald', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+.bg-gradient-hero { background: var(--gradient-hero); }
+.bg-gradient-cta { background: var(--gradient-cta); }
+.bg-gradient-ice { background: var(--gradient-ice); }
+.shadow-glow { box-shadow: var(--shadow-glow); }
+.shadow-card { box-shadow: var(--shadow-card); }
+.font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+@keyframes pulse-cta {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.70 0.20 145 / 0.6); }
+  50% { box-shadow: 0 0 0 16px oklch(0.70 0.20 145 / 0); }
+}
+.animate-pulse-cta { animation: pulse-cta 2s infinite; }
+
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-float-up { animation: float-up 0.7s ease-out both; }
+
+body { font-family: var(--font-sans); }
