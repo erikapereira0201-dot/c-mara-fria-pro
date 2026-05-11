@@ -192,7 +192,7 @@ function Index() {
           <div className="mt-10 flex flex-col items-center gap-6">
             <WhatsAppCTA large>Quero garantir minha vaga agora</WhatsAppCTA>
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
-              <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" /> Turmas mensais</span>
+              
               <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Aulas presenciais</span>
               <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> Vagas limitadas</span>
             </div>
