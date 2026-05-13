@@ -1,6 +1,6 @@
 import { MessageCircle } from "lucide-react";
 
-const WHATSAPP_URL = "https://w.app/568tft";
+const WHATSAPP_URL = "https://wa.me/5544999067278?text=Olá%20quero%20informações%20sobre%20o%20curso%20de%20Câmara%20Fria";
 
 export function WhatsAppCTA({ children, className = "", large = false }: { children: React.ReactNode; className?: string; large?: boolean }) {
   return (
