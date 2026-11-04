@@ -260,14 +260,14 @@ function Index() {
         <div className="absolute inset-0 bg-gradient-hero opacity-95" />
         <div className="relative mx-auto max-w-4xl px-4 text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-bf-hot px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-bf-night shadow-hot">
-            <Flame className="h-4 w-4" /> Black Friday · 20% OFF até {BF_LABEL}
+            <Flame className="h-4 w-4" /> Black Friday · 20% OFF para quem fechar em novembro
           </span>
           <Snowflake className="mx-auto mt-6 h-12 w-12 text-frost animate-pulse" />
           <h2 className="mt-6 font-display text-4xl font-bold uppercase leading-tight sm:text-6xl">
-            Sua próxima turma <span className="text-primary">está abrindo</span>
+            A turma de <span className="text-primary">{TURMA_DIAS}</span> tem só {VAGAS} vagas
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            Fale agora no WhatsApp, garanta sua vaga com o desconto de Black Friday e comece a atender câmara fria — o nicho que paga mais na sua região.
+            Fale agora no WhatsApp, feche em novembro com <strong className="text-foreground">20% de desconto</strong> e comece a atender câmara fria — o nicho que paga mais na sua região.
           </p>
           <div className="mx-auto mt-8 max-w-md">
             <Countdown deadline={BF_DEADLINE} />
@@ -276,8 +276,9 @@ function Index() {
             <WhatsAppCTA large>Quero minha vaga com 20% OFF</WhatsAppCTA>
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
 
+              <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" /> Turma {TURMA_DIAS}</span>
               <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Aulas presenciais</span>
-              <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> Vagas limitadas</span>
+              <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> Só {VAGAS} vagas</span>
             </div>
           </div>
         </div>
@@ -298,7 +299,7 @@ function BlackFridayBar() {
           <Flame className="h-4 w-4" /> Black Friday
         </span>
         <span>20% OFF no curso Câmara Fria Presencial</span>
-        <span className="opacity-80">· só até {BF_LABEL}</span>
+        <span className="opacity-80">· turma {TURMA_DIAS} · só {VAGAS} vagas</span>
       </div>
     </div>
   );
