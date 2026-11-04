@@ -210,7 +210,7 @@ function Index() {
               </div>
               <div className="rounded-2xl border border-bf-hot/30 bg-background/60 p-6 text-center">
                 <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-bf-hot">
-                  <Timer className="h-4 w-4" /> A condição expira em
+                  <Timer className="h-4 w-4" /> Desconto válido até {BF_LABEL}
                 </p>
                 <div className="mt-4">
                   <Countdown deadline={BF_DEADLINE} />
@@ -271,6 +271,9 @@ function Index() {
           </p>
           <div className="mx-auto mt-8 max-w-md">
             <Countdown deadline={BF_DEADLINE} />
+            <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              Desconto válido para vagas fechadas até {BF_LABEL}
+            </p>
           </div>
           <div className="mt-10 flex flex-col items-center gap-6">
             <WhatsAppCTA large>Quero minha vaga com 20% OFF</WhatsAppCTA>
