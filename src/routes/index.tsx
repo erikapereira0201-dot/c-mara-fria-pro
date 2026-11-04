@@ -54,7 +54,12 @@ function Index() {
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
               <WhatsAppCTA large>Garantir minha vaga com 20% OFF</WhatsAppCTA>
-              <span className="text-sm text-muted-foreground">⚡ Condição válida só até {BF_LABEL} — vagas limitadas</span>
+              <span className="text-sm text-muted-foreground">⚡ Desconto para quem fechar a vaga em novembro</span>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold uppercase tracking-wider text-frost">
+              <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-bf-hot" /> Turma {TURMA_DIAS}</span>
+              <span className="flex items-center gap-2"><Users className="h-4 w-4 text-bf-hot" /> Apenas {VAGAS} vagas</span>
+              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-bf-hot" /> Aulas presenciais</span>
             </div>
             <div className="mt-10 grid grid-cols-3 gap-4 border-t border-border pt-6 max-w-xl">
               <Stat n="+10x" label="Mais lucro por serviço" />
@@ -155,7 +160,7 @@ function Index() {
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
             {[
-              { icon: Users, t: "Turmas reduzidas", d: "Atenção individual garantida" },
+              { icon: Users, t: "Turmas reduzidas", d: `Apenas ${VAGAS} alunos por turma: atenção individual garantida` },
               { icon: Wrench, t: "Bancada real", d: "Equipamentos profissionais em funcionamento" },
               { icon: Award, t: "Certificado", d: "Comprove sua qualificação no mercado" },
             ].map((d) => (
