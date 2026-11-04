@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Snowflake, Wrench, TrendingUp, Award, CheckCircle2, MapPin, Calendar, Users, DollarSign, ShieldCheck, Star, Flame, Timer, BadgePercent } from "lucide-react";
+import { Snowflake, Wrench, TrendingUp, Award, CheckCircle2, MapPin, Calendar, Users, DollarSign, ShieldCheck, Star, Flame, Timer, BadgePercent, BedDouble } from "lucide-react";
 import heroImg from "@/assets/hero-camara-fria.jpg";
 import praticoImg from "@/assets/curso-pratico.jpg";
 import { WhatsAppCTA, FloatingWhatsApp } from "@/components/WhatsAppButton";
@@ -9,16 +9,17 @@ const BF_DEADLINE = "2026-11-30T23:59:59-03:00";
 const BF_LABEL = "30/11";
 const TURMA_DIAS = "02 a 05/12";
 const VAGAS = "7";
+const CIDADE = "Umuarama - PR";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Curso Câmara Fria Presencial: turma de 02 a 05/12 com 20% OFF" },
-      { name: "description", content: "Turma de 02 a 05/12 com apenas 7 vagas. Quem fechar a vaga em novembro paga 20% menos no curso presencial de câmara fria, para técnicos de ar-condicionado e refrigeração doméstica." },
+      { title: "Curso Câmara Fria Presencial em Umuarama-PR: turma de 02 a 05/12 com 20% OFF" },
+      { name: "description", content: "Turma de 02 a 05/12 em Umuarama - PR, com alojamento na escola e apenas 7 vagas. Quem fechar a vaga em novembro paga 20% menos no curso presencial de câmara fria." },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Curso Câmara Fria Presencial: 02 a 05/12, só 7 vagas" },
-      { property: "og:description", content: "Feche sua vaga em novembro e garanta 20% de desconto na turma de 02 a 05/12. Prática real em bancada e turmas reduzidas." },
+      { property: "og:title", content: "Curso Câmara Fria Presencial em Umuarama-PR: 02 a 05/12, só 7 vagas" },
+      { property: "og:description", content: "Aulas em Umuarama - PR com alojamento na escola. Feche em novembro e garanta 20% de desconto na turma de 02 a 05/12." },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -59,7 +60,7 @@ function Index() {
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold uppercase tracking-wider text-frost">
               <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-bf-hot" /> Turma {TURMA_DIAS}</span>
               <span className="flex items-center gap-2"><Users className="h-4 w-4 text-bf-hot" /> Apenas {VAGAS} vagas</span>
-              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-bf-hot" /> Aulas presenciais</span>
+              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-bf-hot" /> {CIDADE}</span>
             </div>
             <div className="mt-10 grid grid-cols-3 gap-4 border-t border-border pt-6 max-w-xl">
               <Stat n="+10x" label="Mais lucro por serviço" />
@@ -174,6 +175,41 @@ function Index() {
         </div>
       </section>
 
+      {/* LOCAL E ALOJAMENTO */}
+      <section className="bg-gradient-ice py-20">
+        <div className="mx-auto max-w-5xl px-4">
+          <div className="grid gap-10 rounded-3xl border border-border bg-card/60 p-8 shadow-card backdrop-blur sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+            <div>
+              <span className="text-sm font-semibold uppercase tracking-widest text-primary">Onde acontece</span>
+              <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-tight sm:text-4xl">
+                Aulas em <span className="text-primary">{CIDADE}</span>, com <span className="text-primary">alojamento na escola</span>
+              </h2>
+              <p className="mt-5 text-lg text-muted-foreground">
+                Vem de outra cidade? A escola tem alojamento no local: você chega, fica e aproveita os dias de curso focado só em câmara fria, sem correria de hotel e deslocamento.
+              </p>
+              <div className="mt-7">
+                <WhatsAppCTA>Perguntar sobre o alojamento</WhatsAppCTA>
+              </div>
+            </div>
+            <div className="grid gap-4">
+              {[
+                { icon: MapPin, t: CIDADE, d: "Aulas presenciais na escola" },
+                { icon: BedDouble, t: "Alojamento na escola", d: "Fique no local durante o curso" },
+                { icon: Calendar, t: `Turma ${TURMA_DIAS}`, d: `Apenas ${VAGAS} vagas` },
+              ].map((i) => (
+                <div key={i.t} className="flex items-start gap-4 rounded-2xl border border-border bg-background/60 p-5">
+                  <i.icon className="h-8 w-8 flex-shrink-0 text-primary" />
+                  <div>
+                    <h3 className="font-display text-lg font-bold uppercase">{i.t}</h3>
+                    <p className="text-sm text-muted-foreground">{i.d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* OFERTA BLACK FRIDAY */}
       <section id="oferta" className="relative overflow-hidden py-20">
         <div className="absolute inset-0 bg-gradient-bf" />
@@ -217,6 +253,9 @@ function Index() {
                 </div>
                 <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-frost">
                   Turma {TURMA_DIAS} · apenas {VAGAS} vagas
+                </p>
+                <p className="mt-2 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wider text-frost">
+                  <MapPin className="h-4 w-4 text-bf-hot" /> {CIDADE} · alojamento na escola
                 </p>
                 <div className="mt-6">
                   <WhatsAppCTA large className="w-full">Quero meu desconto</WhatsAppCTA>
@@ -280,7 +319,8 @@ function Index() {
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
 
               <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" /> Turma {TURMA_DIAS}</span>
-              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Aulas presenciais</span>
+              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> {CIDADE}</span>
+              <span className="flex items-center gap-2"><BedDouble className="h-4 w-4 text-primary" /> Alojamento na escola</span>
               <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> Só {VAGAS} vagas</span>
             </div>
           </div>
@@ -288,7 +328,7 @@ function Index() {
       </section>
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} Curso Câmara Fria Presencial. Todos os direitos reservados.</p>
+        <p>© {new Date().getFullYear()} Curso Câmara Fria Presencial · {CIDADE}. Todos os direitos reservados.</p>
       </footer>
     </div>
   );
@@ -302,7 +342,7 @@ function BlackFridayBar() {
           <Flame className="h-4 w-4" /> Black Friday
         </span>
         <span>20% OFF no curso Câmara Fria Presencial</span>
-        <span className="opacity-80">· turma {TURMA_DIAS} · só {VAGAS} vagas</span>
+        <span className="opacity-80">· turma {TURMA_DIAS} · só {VAGAS} vagas · {CIDADE}</span>
       </div>
     </div>
   );
