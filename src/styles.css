@@ -1,7 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "url(https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap)";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -168,9 +167,7 @@
   --font-sans: 'Inter', system-ui, sans-serif;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 .bg-gradient-hero { background: var(--gradient-hero); }
 .bg-gradient-bf { background: var(--gradient-bf); }
