@@ -193,7 +193,7 @@ function Index() {
                   <br />na sua vaga
                 </h2>
                 <p className="mt-5 text-lg text-muted-foreground">
-                  Você já tem a base em refrigeração. O que falta é entrar no mercado de câmara fria — e essa é a única época do ano em que você entra <strong className="text-foreground">pagando menos</strong> pelo mesmo curso presencial.
+                  Você já tem a base em refrigeração. O que falta é entrar no mercado de câmara fria — e fechando em novembro você entra <strong className="text-foreground">pagando 20% menos</strong> pelo mesmo curso presencial, na turma de {TURMA_DIAS}.
                 </p>
                 <ul className="mt-7 space-y-3">
                   {[
@@ -215,6 +215,9 @@ function Index() {
                 <div className="mt-4">
                   <Countdown deadline={BF_DEADLINE} />
                 </div>
+                <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-frost">
+                  Turma {TURMA_DIAS} · apenas {VAGAS} vagas
+                </p>
                 <div className="mt-6">
                   <WhatsAppCTA large className="w-full">Quero meu desconto</WhatsAppCTA>
                 </div>
