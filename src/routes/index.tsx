@@ -5,18 +5,20 @@ import heroImg from "@/assets/hero-camara-fria.jpg";
 import praticoImg from "@/assets/curso-pratico.jpg";
 import { WhatsAppCTA, FloatingWhatsApp } from "@/components/WhatsAppButton";
 
-const BF_DEADLINE = "2026-11-27T23:59:59-03:00";
-const BF_LABEL = "27/11";
+const BF_DEADLINE = "2026-11-30T23:59:59-03:00";
+const BF_LABEL = "30/11";
+const TURMA_DIAS = "02 a 05/12";
+const VAGAS = "7";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Black Friday: 20% OFF no Curso Câmara Fria Presencial" },
-      { name: "description", content: "Black Friday 2026: 20% de desconto no Curso Câmara Fria Presencial. Para técnicos de ar-condicionado e refrigeração doméstica que querem entrar no mercado mais lucrativo da refrigeração comercial e industrial." },
+      { title: "Curso Câmara Fria Presencial: turma de 02 a 05/12 com 20% OFF" },
+      { name: "description", content: "Turma de 02 a 05/12 com apenas 7 vagas. Quem fechar a vaga em novembro paga 20% menos no curso presencial de câmara fria, para técnicos de ar-condicionado e refrigeração doméstica." },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Black Friday: 20% OFF no Curso Câmara Fria Presencial" },
-      { property: "og:description", content: "Só até 27/11: 20% de desconto na sua vaga do curso presencial de câmara fria. Turmas reduzidas e prática real em bancada." },
+      { property: "og:title", content: "Curso Câmara Fria Presencial: 02 a 05/12, só 7 vagas" },
+      { property: "og:description", content: "Feche sua vaga em novembro e garanta 20% de desconto na turma de 02 a 05/12. Prática real em bancada e turmas reduzidas." },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
