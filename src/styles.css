@@ -73,6 +73,11 @@
   --gradient-ice: linear-gradient(180deg, oklch(0.30 0.06 230) 0%, oklch(0.18 0.04 240) 100%);
   --shadow-glow: 0 20px 60px -15px oklch(0.55 0.20 145 / 0.5);
   --shadow-card: 0 10px 40px -15px oklch(0.10 0.05 240 / 0.6);
+  --bf-night: oklch(0.13 0.025 265);
+  --bf-hot: oklch(0.72 0.19 55);
+  --bf-hot-deep: oklch(0.60 0.22 32);
+  --gradient-bf: linear-gradient(135deg, oklch(0.10 0.02 265) 0%, oklch(0.16 0.04 262) 55%, oklch(0.24 0.07 250) 100%);
+  --shadow-hot: 0 25px 70px -20px oklch(0.68 0.20 40 / 0.55);
   --card: oklch(0.22 0.04 240);
   --card-foreground: oklch(0.98 0.01 240);
   --popover: oklch(0.22 0.04 240);
@@ -155,13 +160,18 @@
   --color-frost: var(--frost);
   --color-ice: var(--ice);
   --color-cold-deep: var(--cold-deep);
+  --color-bf-night: var(--bf-night);
+  --color-bf-hot: var(--bf-hot);
+  --color-bf-hot-deep: var(--bf-hot-deep);
   --font-display: 'Oswald', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
 
 .bg-gradient-hero { background: var(--gradient-hero); }
+.bg-gradient-bf { background: var(--gradient-bf); }
+.shadow-hot { box-shadow: var(--shadow-hot); }
 .bg-gradient-cta { background: var(--gradient-cta); }
 .bg-gradient-ice { background: var(--gradient-ice); }
 .shadow-glow { box-shadow: var(--shadow-glow); }
