@@ -184,7 +184,7 @@ function Index() {
               <span className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-widest text-bf-night">
                 <BadgePercent className="h-5 w-5" /> Condição Black Friday
               </span>
-              <span className="text-xs font-bold uppercase tracking-widest text-bf-night/80">Somente durante a campanha</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-bf-night/80">Só para quem fechar em novembro</span>
             </div>
             <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
               <div>
@@ -197,8 +197,8 @@ function Index() {
                 </p>
                 <ul className="mt-7 space-y-3">
                   {[
-                    "20% OFF no valor do curso presencial",
-                    "Turma reduzida: a vaga é preenchida por ordem de confirmação",
+                    "20% OFF no valor do curso para quem fechar a vaga em novembro",
+                    `Turma de ${TURMA_DIAS} com apenas ${VAGAS} vagas, preenchidas por ordem de confirmação`,
                     "Quem deixa essa turma passar, chega no ano que vem sem a especialização",
                   ].map((t) => (
                     <li key={t} className="flex items-start gap-3">
