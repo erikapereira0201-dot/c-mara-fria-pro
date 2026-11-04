@@ -5,18 +5,20 @@ import heroImg from "@/assets/hero-camara-fria.jpg";
 import praticoImg from "@/assets/curso-pratico.jpg";
 import { WhatsAppCTA, FloatingWhatsApp } from "@/components/WhatsAppButton";
 
-const BF_DEADLINE = "2026-11-27T23:59:59-03:00";
-const BF_LABEL = "27/11";
+const BF_DEADLINE = "2026-11-30T23:59:59-03:00";
+const BF_LABEL = "30/11";
+const TURMA_DIAS = "02 a 05/12";
+const VAGAS = "7";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Black Friday: 20% OFF no Curso Câmara Fria Presencial" },
-      { name: "description", content: "Black Friday 2026: 20% de desconto no Curso Câmara Fria Presencial. Para técnicos de ar-condicionado e refrigeração doméstica que querem entrar no mercado mais lucrativo da refrigeração comercial e industrial." },
+      { title: "Curso Câmara Fria Presencial: turma de 02 a 05/12 com 20% OFF" },
+      { name: "description", content: "Turma de 02 a 05/12 com apenas 7 vagas. Quem fechar a vaga em novembro paga 20% menos no curso presencial de câmara fria, para técnicos de ar-condicionado e refrigeração doméstica." },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Black Friday: 20% OFF no Curso Câmara Fria Presencial" },
-      { property: "og:description", content: "Só até 27/11: 20% de desconto na sua vaga do curso presencial de câmara fria. Turmas reduzidas e prática real em bancada." },
+      { property: "og:title", content: "Curso Câmara Fria Presencial: 02 a 05/12, só 7 vagas" },
+      { property: "og:description", content: "Feche sua vaga em novembro e garanta 20% de desconto na turma de 02 a 05/12. Prática real em bancada e turmas reduzidas." },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -52,7 +54,12 @@ function Index() {
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
               <WhatsAppCTA large>Garantir minha vaga com 20% OFF</WhatsAppCTA>
-              <span className="text-sm text-muted-foreground">⚡ Condição válida só até {BF_LABEL} — vagas limitadas</span>
+              <span className="text-sm text-muted-foreground">⚡ Desconto para quem fechar a vaga em novembro</span>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold uppercase tracking-wider text-frost">
+              <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-bf-hot" /> Turma {TURMA_DIAS}</span>
+              <span className="flex items-center gap-2"><Users className="h-4 w-4 text-bf-hot" /> Apenas {VAGAS} vagas</span>
+              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-bf-hot" /> Aulas presenciais</span>
             </div>
             <div className="mt-10 grid grid-cols-3 gap-4 border-t border-border pt-6 max-w-xl">
               <Stat n="+10x" label="Mais lucro por serviço" />
@@ -153,7 +160,7 @@ function Index() {
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
             {[
-              { icon: Users, t: "Turmas reduzidas", d: "Atenção individual garantida" },
+              { icon: Users, t: "Turmas reduzidas", d: `Apenas ${VAGAS} alunos por turma: atenção individual garantida` },
               { icon: Wrench, t: "Bancada real", d: "Equipamentos profissionais em funcionamento" },
               { icon: Award, t: "Certificado", d: "Comprove sua qualificação no mercado" },
             ].map((d) => (
@@ -177,7 +184,7 @@ function Index() {
               <span className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-widest text-bf-night">
                 <BadgePercent className="h-5 w-5" /> Condição Black Friday
               </span>
-              <span className="text-xs font-bold uppercase tracking-widest text-bf-night/80">Somente durante a campanha</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-bf-night/80">Só para quem fechar em novembro</span>
             </div>
             <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
               <div>
@@ -186,12 +193,12 @@ function Index() {
                   <br />na sua vaga
                 </h2>
                 <p className="mt-5 text-lg text-muted-foreground">
-                  Você já tem a base em refrigeração. O que falta é entrar no mercado de câmara fria — e essa é a única época do ano em que você entra <strong className="text-foreground">pagando menos</strong> pelo mesmo curso presencial.
+                  Você já tem a base em refrigeração. O que falta é entrar no mercado de câmara fria — e fechando em novembro você entra <strong className="text-foreground">pagando 20% menos</strong> pelo mesmo curso presencial, na turma de {TURMA_DIAS}.
                 </p>
                 <ul className="mt-7 space-y-3">
                   {[
-                    "20% OFF no valor do curso presencial",
-                    "Turma reduzida: a vaga é preenchida por ordem de confirmação",
+                    "20% OFF no valor do curso para quem fechar a vaga em novembro",
+                    `Turma de ${TURMA_DIAS} com apenas ${VAGAS} vagas, preenchidas por ordem de confirmação`,
                     "Quem deixa essa turma passar, chega no ano que vem sem a especialização",
                   ].map((t) => (
                     <li key={t} className="flex items-start gap-3">
@@ -203,11 +210,14 @@ function Index() {
               </div>
               <div className="rounded-2xl border border-bf-hot/30 bg-background/60 p-6 text-center">
                 <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-bf-hot">
-                  <Timer className="h-4 w-4" /> A condição expira em
+                  <Timer className="h-4 w-4" /> Desconto válido até {BF_LABEL}
                 </p>
                 <div className="mt-4">
                   <Countdown deadline={BF_DEADLINE} />
                 </div>
+                <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-frost">
+                  Turma {TURMA_DIAS} · apenas {VAGAS} vagas
+                </p>
                 <div className="mt-6">
                   <WhatsAppCTA large className="w-full">Quero meu desconto</WhatsAppCTA>
                 </div>
@@ -250,24 +260,28 @@ function Index() {
         <div className="absolute inset-0 bg-gradient-hero opacity-95" />
         <div className="relative mx-auto max-w-4xl px-4 text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-bf-hot px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-bf-night shadow-hot">
-            <Flame className="h-4 w-4" /> Black Friday · 20% OFF até {BF_LABEL}
+            <Flame className="h-4 w-4" /> Black Friday · 20% OFF para quem fechar em novembro
           </span>
           <Snowflake className="mx-auto mt-6 h-12 w-12 text-frost animate-pulse" />
           <h2 className="mt-6 font-display text-4xl font-bold uppercase leading-tight sm:text-6xl">
-            Sua próxima turma <span className="text-primary">está abrindo</span>
+            A turma de <span className="text-primary">{TURMA_DIAS}</span> tem só {VAGAS} vagas
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            Fale agora no WhatsApp, garanta sua vaga com o desconto de Black Friday e comece a atender câmara fria — o nicho que paga mais na sua região.
+            Fale agora no WhatsApp, feche em novembro com <strong className="text-foreground">20% de desconto</strong> e comece a atender câmara fria — o nicho que paga mais na sua região.
           </p>
           <div className="mx-auto mt-8 max-w-md">
             <Countdown deadline={BF_DEADLINE} />
+            <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              Desconto válido para vagas fechadas até {BF_LABEL}
+            </p>
           </div>
           <div className="mt-10 flex flex-col items-center gap-6">
             <WhatsAppCTA large>Quero minha vaga com 20% OFF</WhatsAppCTA>
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
 
+              <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" /> Turma {TURMA_DIAS}</span>
               <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Aulas presenciais</span>
-              <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> Vagas limitadas</span>
+              <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> Só {VAGAS} vagas</span>
             </div>
           </div>
         </div>
@@ -288,7 +302,7 @@ function BlackFridayBar() {
           <Flame className="h-4 w-4" /> Black Friday
         </span>
         <span>20% OFF no curso Câmara Fria Presencial</span>
-        <span className="opacity-80">· só até {BF_LABEL}</span>
+        <span className="opacity-80">· turma {TURMA_DIAS} · só {VAGAS} vagas</span>
       </div>
     </div>
   );
