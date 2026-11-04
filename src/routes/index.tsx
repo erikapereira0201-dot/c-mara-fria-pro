@@ -175,6 +175,41 @@ function Index() {
         </div>
       </section>
 
+      {/* LOCAL E ALOJAMENTO */}
+      <section className="bg-gradient-ice py-20">
+        <div className="mx-auto max-w-5xl px-4">
+          <div className="grid gap-10 rounded-3xl border border-border bg-card/60 p-8 shadow-card backdrop-blur sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+            <div>
+              <span className="text-sm font-semibold uppercase tracking-widest text-primary">Onde acontece</span>
+              <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-tight sm:text-4xl">
+                Aulas em <span className="text-primary">{CIDADE}</span>, com <span className="text-primary">alojamento na escola</span>
+              </h2>
+              <p className="mt-5 text-lg text-muted-foreground">
+                Vem de outra cidade? A escola tem alojamento no local: você chega, fica e aproveita os dias de curso focado só em câmara fria, sem correria de hotel e deslocamento.
+              </p>
+              <div className="mt-7">
+                <WhatsAppCTA>Perguntar sobre o alojamento</WhatsAppCTA>
+              </div>
+            </div>
+            <div className="grid gap-4">
+              {[
+                { icon: MapPin, t: CIDADE, d: "Aulas presenciais na escola" },
+                { icon: BedDouble, t: "Alojamento na escola", d: "Fique no local durante o curso" },
+                { icon: Calendar, t: `Turma ${TURMA_DIAS}`, d: `Apenas ${VAGAS} vagas` },
+              ].map((i) => (
+                <div key={i.t} className="flex items-start gap-4 rounded-2xl border border-border bg-background/60 p-5">
+                  <i.icon className="h-8 w-8 flex-shrink-0 text-primary" />
+                  <div>
+                    <h3 className="font-display text-lg font-bold uppercase">{i.t}</h3>
+                    <p className="text-sm text-muted-foreground">{i.d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* OFERTA BLACK FRIDAY */}
       <section id="oferta" className="relative overflow-hidden py-20">
         <div className="absolute inset-0 bg-gradient-bf" />
@@ -218,6 +253,9 @@ function Index() {
                 </div>
                 <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-frost">
                   Turma {TURMA_DIAS} · apenas {VAGAS} vagas
+                </p>
+                <p className="mt-2 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wider text-frost">
+                  <MapPin className="h-4 w-4 text-bf-hot" /> {CIDADE} · alojamento na escola
                 </p>
                 <div className="mt-6">
                   <WhatsAppCTA large className="w-full">Quero meu desconto</WhatsAppCTA>
@@ -281,7 +319,8 @@ function Index() {
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
 
               <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" /> Turma {TURMA_DIAS}</span>
-              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Aulas presenciais</span>
+              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> {CIDADE}</span>
+              <span className="flex items-center gap-2"><BedDouble className="h-4 w-4 text-primary" /> Alojamento na escola</span>
               <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> Só {VAGAS} vagas</span>
             </div>
           </div>
@@ -289,7 +328,7 @@ function Index() {
       </section>
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} Curso Câmara Fria Presencial. Todos os direitos reservados.</p>
+        <p>© {new Date().getFullYear()} Curso Câmara Fria Presencial · {CIDADE}. Todos os direitos reservados.</p>
       </footer>
     </div>
   );
