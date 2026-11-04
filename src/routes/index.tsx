@@ -342,7 +342,7 @@ function BlackFridayBar() {
           <Flame className="h-4 w-4" /> Black Friday
         </span>
         <span>20% OFF no curso Câmara Fria Presencial</span>
-        <span className="opacity-80">· turma {TURMA_DIAS} · só {VAGAS} vagas</span>
+        <span className="opacity-80">· turma {TURMA_DIAS} · só {VAGAS} vagas · {CIDADE}</span>
       </div>
     </div>
   );
