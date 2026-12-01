@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Snowflake, Wrench, TrendingUp, Award, CheckCircle2, MapPin, Calendar, Users, DollarSign, ShieldCheck, Star, Flame, Timer, BadgePercent, BedDouble } from "lucide-react";
+import { Snowflake, Wrench, TrendingUp, Award, CheckCircle2, MapPin, Calendar, Users, DollarSign, ShieldCheck, Star, Timer, BedDouble } from "lucide-react";
 import heroImg from "@/assets/hero-camara-fria.jpg";
 import praticoImg from "@/assets/curso-pratico.jpg";
 import { WhatsAppCTA, FloatingWhatsApp } from "@/components/WhatsAppButton";
 
-const BF_DEADLINE = "2026-11-30T23:59:59-03:00";
-const BF_LABEL = "30/11";
-const TURMA_DIAS = "02 a 05/12";
+const TURMA_INICIO = "2026-12-07T00:00:00-03:00";
+const TURMA_DIAS = "07 a 11/12";
 const VAGAS = "7";
 const CIDADE = "Umuarama - PR";
 
@@ -15,11 +14,11 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Curso Câmara Fria Presencial em Umuarama-PR: turma de 02 a 05/12 com 20% OFF" },
-      { name: "description", content: "Turma de 02 a 05/12 em Umuarama - PR, com alojamento na escola e apenas 7 vagas. Quem fechar a vaga em novembro paga 20% menos no curso presencial de câmara fria." },
+      { title: "Curso Câmara Fria Presencial em Umuarama-PR: turma de 07 a 11/12 com 7 vagas" },
+      { name: "description", content: "Turma de 07 a 11/12 em Umuarama - PR, com alojamento na escola e apenas 7 vagas. Curso presencial de câmara fria para técnicos de ar-condicionado e refrigeração." },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Curso Câmara Fria Presencial em Umuarama-PR: 02 a 05/12, só 7 vagas" },
-      { property: "og:description", content: "Aulas em Umuarama - PR com alojamento na escola. Feche em novembro e garanta 20% de desconto na turma de 02 a 05/12." },
+      { property: "og:title", content: "Curso Câmara Fria Presencial em Umuarama-PR: 07 a 11/12, só 7 vagas" },
+      { property: "og:description", content: "Aulas em Umuarama - PR com alojamento na escola. Turma de 07 a 11/12 com apenas 7 vagas: garanta a sua no WhatsApp." },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -29,7 +28,7 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <FloatingWhatsApp />
-      <BlackFridayBar />
+      <InfoBar />
 
       {/* HERO */}
       <header className="relative overflow-hidden">
@@ -40,8 +39,8 @@ function Index() {
         <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-28 lg:py-36">
           <div className="max-w-3xl animate-float-up">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full bg-bf-hot px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-bf-night shadow-hot">
-                <Flame className="h-4 w-4" /> Black Friday · 20% OFF
+              <span className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary-foreground shadow-glow">
+                <Calendar className="h-4 w-4" /> Turma {TURMA_DIAS}
               </span>
               <span className="inline-flex items-center gap-2 rounded-full border border-frost/30 bg-cold-deep/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-frost backdrop-blur">
                 <Snowflake className="h-4 w-4" /> Curso 100% Presencial
@@ -54,13 +53,13 @@ function Index() {
               Para técnicos que já atuam em <strong className="text-foreground">ar-condicionado</strong> ou <strong className="text-foreground">refrigeração doméstica</strong> e querem entrar no mercado mais lucrativo da refrigeração comercial e industrial.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <WhatsAppCTA large>Garantir minha vaga com 20% OFF</WhatsAppCTA>
-              <span className="text-sm text-muted-foreground">⚡ Desconto para quem fechar a vaga em novembro</span>
+              <WhatsAppCTA large>Garantir minha vaga na turma</WhatsAppCTA>
+              <span className="text-sm text-muted-foreground">⚡ Só {VAGAS} vagas, preenchidas por ordem de confirmação</span>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold uppercase tracking-wider text-frost">
-              <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-bf-hot" /> Turma {TURMA_DIAS}</span>
-              <span className="flex items-center gap-2"><Users className="h-4 w-4 text-bf-hot" /> Apenas {VAGAS} vagas</span>
-              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-bf-hot" /> {CIDADE}</span>
+              <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" /> Turma {TURMA_DIAS}</span>
+              <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> Apenas {VAGAS} vagas</span>
+              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> {CIDADE}</span>
             </div>
             <div className="mt-10 grid grid-cols-3 gap-4 border-t border-border pt-6 max-w-xl">
               <Stat n="+10x" label="Mais lucro por serviço" />
@@ -210,58 +209,58 @@ function Index() {
         </div>
       </section>
 
-      {/* OFERTA BLACK FRIDAY */}
-      <section id="oferta" className="relative overflow-hidden py-20">
-        <div className="absolute inset-0 bg-gradient-bf" />
-        <div className="pointer-events-none absolute -right-24 top-8 h-72 w-72 rounded-full bg-bf-hot/15 blur-3xl" />
+      {/* TURMA / ÚLTIMAS VAGAS */}
+      <section id="turma" className="relative overflow-hidden py-20">
+        <div className="absolute inset-0 bg-gradient-hero" />
+        <div className="pointer-events-none absolute -right-24 top-8 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
         <div className="relative mx-auto max-w-5xl px-4">
-          <div className="overflow-hidden rounded-3xl border border-bf-hot/40 bg-bf-night/85 shadow-hot">
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-bf-hot px-5 py-3">
-              <span className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-widest text-bf-night">
-                <BadgePercent className="h-5 w-5" /> Condição Black Friday
+          <div className="overflow-hidden rounded-3xl border border-primary/30 bg-cold-deep/85 shadow-card">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-primary px-5 py-3">
+              <span className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground">
+                <Users className="h-5 w-5" /> Turma de {TURMA_DIAS}
               </span>
-              <span className="text-xs font-bold uppercase tracking-widest text-bf-night/80">Só para quem fechar em novembro</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-primary-foreground/80">Só {VAGAS} vagas · {CIDADE}</span>
             </div>
             <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
               <div>
                 <h2 className="font-display text-4xl font-bold uppercase leading-[0.95] sm:text-6xl">
-                  <span className="text-bf-hot">20% de desconto</span>
-                  <br />na sua vaga
+                  <span className="text-primary">Só {VAGAS} vagas</span>
+                  <br />para {TURMA_DIAS}
                 </h2>
                 <p className="mt-5 text-lg text-muted-foreground">
-                  Você já tem a base em refrigeração. O que falta é entrar no mercado de câmara fria — e fechando em novembro você entra <strong className="text-foreground">pagando 20% menos</strong> pelo mesmo curso presencial, na turma de {TURMA_DIAS}.
+                  Você já tem a base em refrigeração. O que falta é entrar no mercado de câmara fria — e a turma de {TURMA_DIAS} em {CIDADE} é a sua porta de entrada, com o instrutor do seu lado e prática de verdade.
                 </p>
                 <ul className="mt-7 space-y-3">
                   {[
-                    "20% OFF no valor do curso para quem fechar a vaga em novembro",
                     `Turma de ${TURMA_DIAS} com apenas ${VAGAS} vagas, preenchidas por ordem de confirmação`,
+                    "Aulas presenciais na escola, com alojamento no local para quem vem de fora",
                     "Quem deixa essa turma passar, chega no ano que vem sem a especialização",
                   ].map((t) => (
                     <li key={t} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 h-6 w-6 flex-shrink-0 text-bf-hot" />
+                      <CheckCircle2 className="mt-0.5 h-6 w-6 flex-shrink-0 text-primary" />
                       <span className="text-lg">{t}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-bf-hot/30 bg-background/60 p-6 text-center">
-                <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-bf-hot">
-                  <Timer className="h-4 w-4" /> Desconto válido até {BF_LABEL}
+              <div className="rounded-2xl border border-primary/25 bg-background/60 p-6 text-center">
+                <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+                  <Timer className="h-4 w-4" /> A turma começa em
                 </p>
                 <div className="mt-4">
-                  <Countdown deadline={BF_DEADLINE} />
+                  <Countdown deadline={TURMA_INICIO} />
                 </div>
                 <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-frost">
                   Turma {TURMA_DIAS} · apenas {VAGAS} vagas
                 </p>
                 <p className="mt-2 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wider text-frost">
-                  <MapPin className="h-4 w-4 text-bf-hot" /> {CIDADE} · alojamento na escola
+                  <MapPin className="h-4 w-4 text-primary" /> {CIDADE} · alojamento na escola
                 </p>
                 <div className="mt-6">
-                  <WhatsAppCTA large className="w-full">Quero meu desconto</WhatsAppCTA>
+                  <WhatsAppCTA large className="w-full">Quero minha vaga</WhatsAppCTA>
                 </div>
                 <p className="mt-4 text-sm text-muted-foreground">
-                  Chame no WhatsApp e peça o <strong className="text-foreground">desconto de Black Friday</strong> — a equipe confirma o valor da sua vaga na hora.
+                  Chame no WhatsApp e garanta a sua vaga — a equipe confirma <strong className="text-foreground">valores e formas de pagamento</strong> na hora.
                 </p>
               </div>
             </div>
@@ -298,24 +297,24 @@ function Index() {
       <section className="relative overflow-hidden py-24">
         <div className="absolute inset-0 bg-gradient-hero opacity-95" />
         <div className="relative mx-auto max-w-4xl px-4 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-bf-hot px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-bf-night shadow-hot">
-            <Flame className="h-4 w-4" /> Black Friday · 20% OFF para quem fechar em novembro
+          <span className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary-foreground shadow-glow">
+            <Calendar className="h-4 w-4" /> Turma {TURMA_DIAS} · só {VAGAS} vagas
           </span>
           <Snowflake className="mx-auto mt-6 h-12 w-12 text-frost animate-pulse" />
           <h2 className="mt-6 font-display text-4xl font-bold uppercase leading-tight sm:text-6xl">
             A turma de <span className="text-primary">{TURMA_DIAS}</span> tem só {VAGAS} vagas
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            Fale agora no WhatsApp, feche em novembro com <strong className="text-foreground">20% de desconto</strong> e comece a atender câmara fria — o nicho que paga mais na sua região.
+            Fale agora no WhatsApp, garanta a sua vaga e comece a atender câmara fria — o nicho que paga mais na sua região.
           </p>
           <div className="mx-auto mt-8 max-w-md">
-            <Countdown deadline={BF_DEADLINE} />
+            <Countdown deadline={TURMA_INICIO} />
             <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-              Desconto válido para vagas fechadas até {BF_LABEL}
+              Aulas em {CIDADE} · vagas por ordem de confirmação
             </p>
           </div>
           <div className="mt-10 flex flex-col items-center gap-6">
-            <WhatsAppCTA large>Quero minha vaga com 20% OFF</WhatsAppCTA>
+            <WhatsAppCTA large>Quero minha vaga na turma</WhatsAppCTA>
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
 
               <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" /> Turma {TURMA_DIAS}</span>
@@ -334,15 +333,15 @@ function Index() {
   );
 }
 
-function BlackFridayBar() {
+function InfoBar() {
   return (
-    <div className="relative z-40 bg-bf-hot">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-bf-night sm:text-sm">
+    <div className="relative z-40 bg-primary">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-primary-foreground sm:text-sm">
         <span className="flex items-center gap-2">
-          <Flame className="h-4 w-4" /> Black Friday
+          <Calendar className="h-4 w-4" /> Turma {TURMA_DIAS}
         </span>
-        <span>20% OFF no curso Câmara Fria Presencial</span>
-        <span className="opacity-80">· turma {TURMA_DIAS} · só {VAGAS} vagas · {CIDADE}</span>
+        <span>Curso Câmara Fria Presencial</span>
+        <span className="opacity-80">· só {VAGAS} vagas · {CIDADE} · alojamento na escola</span>
       </div>
     </div>
   );
@@ -377,8 +376,8 @@ function Countdown({ deadline }: { deadline: string }) {
   return (
     <div className="flex justify-center gap-2 sm:gap-3">
       {units.map((u) => (
-        <div key={u.label} className="min-w-16 rounded-xl border border-bf-hot/30 bg-bf-night/70 px-3 py-2">
-          <p className="font-display text-2xl font-bold tabular-nums text-bf-hot sm:text-3xl">{u.value}</p>
+        <div key={u.label} className="min-w-16 rounded-xl border border-frost/25 bg-cold-deep/70 px-3 py-2">
+          <p className="font-display text-2xl font-bold tabular-nums text-frost sm:text-3xl">{u.value}</p>
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{u.label}</p>
         </div>
       ))}
