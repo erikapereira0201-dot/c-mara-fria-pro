@@ -33,10 +33,12 @@ function Index() {
       <InfoBar />
 
       {/* OFERTA PRINCIPAL */}
-      <header className="relative isolate overflow-hidden">
-        <img src={heroImg} alt="Técnico trabalhando em uma câmara fria" className="absolute inset-0 -z-20 h-full w-full object-cover object-right" width={1536} height={1024} />
-        <div className="hero-offer-overlay absolute inset-0 -z-10" />
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16 lg:py-20">
+      <header className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={heroImg} alt="Técnico trabalhando em uma câmara fria" className="h-full w-full object-cover opacity-30" width={1536} height={1024} />
+          <div className="absolute inset-0 bg-gradient-hero opacity-90" />
+        </div>
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:py-16 lg:py-20">
           <div className="max-w-2xl animate-float-up">
             <p className="flex items-center gap-2 text-sm font-semibold uppercase text-offer"><Calendar className="h-4 w-4 shrink-0" /> {TURMA_DIAS} · {CIDADE} · Presencial</p>
             <h1 className="mt-5 font-display text-4xl font-bold uppercase leading-tight sm:text-6xl">Curso presencial de <span className="text-primary">Câmara Fria</span></h1>
