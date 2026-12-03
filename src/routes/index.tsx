@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Snowflake, Wrench, TrendingUp, Award, CheckCircle2, MapPin, Calendar, Users, DollarSign, ShieldCheck, Star, Timer, BedDouble } from "lucide-react";
+import { Snowflake, Wrench, TrendingUp, Award, CheckCircle2, MapPin, Calendar, Users, DollarSign, ShieldCheck, Star, Timer, BedDouble, Gift, MonitorPlay, Clock } from "lucide-react";
 import heroImg from "@/assets/hero-camara-fria.jpg";
 import praticoImg from "@/assets/curso-pratico.jpg";
 import { WhatsAppCTA, FloatingWhatsApp } from "@/components/WhatsAppButton";
@@ -14,11 +14,11 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Curso Câmara Fria Presencial em Umuarama-PR: turma de 07 a 11/12 com 7 vagas" },
-      { name: "description", content: "Turma de 07 a 11/12 em Umuarama - PR, com alojamento na escola e apenas 7 vagas. Curso presencial de câmara fria para técnicos de ar-condicionado e refrigeração." },
+      { title: "Curso Câmara Fria Presencial em Umuarama-PR: turma de 07 a 11/12 com 7 vagas e brinde" },
+      { name: "description", content: "Turma de 07 a 11/12 em Umuarama - PR, com alojamento na escola e apenas 7 vagas. De bônus, curso online de Tanque de Leite com acesso por 2 anos." },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Curso Câmara Fria Presencial em Umuarama-PR: 07 a 11/12, só 7 vagas" },
-      { property: "og:description", content: "Aulas em Umuarama - PR com alojamento na escola. Turma de 07 a 11/12 com apenas 7 vagas: garanta a sua no WhatsApp." },
+      { property: "og:title", content: "Curso Câmara Fria Presencial em Umuarama-PR: 07 a 11/12, só 7 vagas + bônus" },
+      { property: "og:description", content: "Aulas em Umuarama - PR com alojamento na escola. Turma de 07 a 11/12 com apenas 7 vagas e brinde: curso online de Tanque de Leite com acesso por 2 anos." },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -45,6 +45,9 @@ function Index() {
               <span className="inline-flex items-center gap-2 rounded-full border border-frost/30 bg-cold-deep/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-frost backdrop-blur">
                 <Snowflake className="h-4 w-4" /> Curso 100% Presencial
               </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+                <Gift className="h-4 w-4" /> Bônus: curso online Tanque de Leite
+              </span>
             </div>
             <h1 className="mt-6 font-display text-4xl font-bold uppercase leading-[1.05] sm:text-6xl lg:text-7xl">
               Domine <span className="text-primary">Câmara Fria</span> e multiplique seu faturamento
@@ -56,6 +59,9 @@ function Index() {
               <WhatsAppCTA large>Garantir minha vaga na turma</WhatsAppCTA>
               <span className="text-sm text-muted-foreground">⚡ Só {VAGAS} vagas, preenchidas por ordem de confirmação</span>
             </div>
+            <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary">
+              <Gift className="h-4 w-4 flex-shrink-0" /> Brinde da turma de dezembro: curso online de Tanque de Leite com acesso por 2 anos
+            </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold uppercase tracking-wider text-frost">
               <span className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" /> Turma {TURMA_DIAS}</span>
               <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> Apenas {VAGAS} vagas</span>
@@ -209,6 +215,67 @@ function Index() {
         </div>
       </section>
 
+      {/* BRINDE / BÔNUS DA TURMA */}
+      <section id="brinde" className="relative overflow-hidden py-20">
+        <div className="absolute inset-0 bg-gradient-ice" />
+        <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+        <div className="relative mx-auto max-w-5xl px-4">
+          <div className="overflow-hidden rounded-3xl border border-primary/30 bg-cold-deep/80 shadow-card">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-primary px-5 py-3">
+              <span className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground">
+                <Gift className="h-5 w-5" /> Brinde especial da turma de dezembro
+              </span>
+              <span className="text-xs font-bold uppercase tracking-widest text-primary-foreground/80">Bônus incluso na sua vaga</span>
+            </div>
+            <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+              <div>
+                <h2 className="font-display text-3xl font-bold uppercase leading-[1.05] sm:text-5xl">
+                  De bônus: <span className="text-primary">curso online de Tanque de Leite</span>
+                </h2>
+                <p className="mt-5 text-lg text-muted-foreground">
+                  Fechando a vaga nessa turma de {TURMA_DIAS}, você leva de brinde o <strong className="text-foreground">curso online de Tanque de Leite</strong> com <strong className="text-foreground">acesso por 2 anos</strong>: assiste no seu ritmo, revê quantas vezes precisar e abre mais um mercado na sua região.
+                </p>
+                <ul className="mt-7 space-y-3">
+                  {[
+                    "Curso online de Tanque de Leite incluso, sem custo extra na vaga",
+                    "Acesso por 2 anos: estude quando e quantas vezes quiser",
+                    "Câmara fria presencial + tanque de leite online: dois nichos na sua agenda",
+                  ].map((t) => (
+                    <li key={t} className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 h-6 w-6 flex-shrink-0 text-primary" />
+                      <span className="text-lg">{t}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8">
+                  <WhatsAppCTA>Quero o brinde da turma</WhatsAppCTA>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-primary/25 bg-background/60 p-6 text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary shadow-glow">
+                  <MonitorPlay className="h-8 w-8 text-primary-foreground" />
+                </div>
+                <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-primary">Bônus exclusivo desta turma</p>
+                <h3 className="mt-3 font-display text-2xl font-bold uppercase leading-tight sm:text-3xl">
+                  Curso online
+                  <br />
+                  Tanque de Leite
+                </h3>
+                <p className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wider text-frost">
+                  <Clock className="h-4 w-4 text-primary" /> Acesso por 2 anos
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Incluso na vaga da turma de {TURMA_DIAS}, em {CIDADE}
+                </p>
+                <div className="mt-6">
+                  <WhatsAppCTA large className="w-full">Garantir com o brinde</WhatsAppCTA>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* TURMA / ÚLTIMAS VAGAS */}
       <section id="turma" className="relative overflow-hidden py-20">
         <div className="absolute inset-0 bg-gradient-hero" />
@@ -234,6 +301,7 @@ function Index() {
                   {[
                     `Turma de ${TURMA_DIAS} com apenas ${VAGAS} vagas, preenchidas por ordem de confirmação`,
                     "Aulas presenciais na escola, com alojamento no local para quem vem de fora",
+                    "Brinde desta turma: curso online de Tanque de Leite com acesso por 2 anos",
                     "Quem deixa essa turma passar, chega no ano que vem sem a especialização",
                   ].map((t) => (
                     <li key={t} className="flex items-start gap-3">
@@ -255,6 +323,9 @@ function Index() {
                 </p>
                 <p className="mt-2 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wider text-frost">
                   <MapPin className="h-4 w-4 text-primary" /> {CIDADE} · alojamento na escola
+                </p>
+                <p className="mt-2 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary">
+                  <Gift className="h-4 w-4" /> Brinde: curso online Tanque de Leite · acesso 2 anos
                 </p>
                 <div className="mt-6">
                   <WhatsAppCTA large className="w-full">Quero minha vaga</WhatsAppCTA>
@@ -321,6 +392,7 @@ function Index() {
               <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> {CIDADE}</span>
               <span className="flex items-center gap-2"><BedDouble className="h-4 w-4 text-primary" /> Alojamento na escola</span>
               <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" /> Só {VAGAS} vagas</span>
+              <span className="flex items-center gap-2"><Gift className="h-4 w-4 text-primary" /> Bônus: curso online Tanque de Leite</span>
             </div>
           </div>
         </div>
@@ -342,6 +414,7 @@ function InfoBar() {
         </span>
         <span>Curso Câmara Fria Presencial</span>
         <span className="opacity-80">· só {VAGAS} vagas · {CIDADE} · alojamento na escola</span>
+        <span className="opacity-80">· brinde: curso online Tanque de Leite</span>
       </div>
     </div>
   );
