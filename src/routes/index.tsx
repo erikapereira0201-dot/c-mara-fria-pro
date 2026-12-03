@@ -4,10 +4,10 @@ import { Snowflake, Wrench, TrendingUp, Award, CheckCircle2, MapPin, Calendar, U
 import heroImg from "@/assets/hero-camara-fria.jpg";
 import praticoImg from "@/assets/curso-pratico.jpg";
 import { WhatsAppCTA, FloatingWhatsApp } from "@/components/WhatsAppButton";
+import { VAGAS } from "@/lib/turma";
 
 const TURMA_INICIO = "2026-12-07T00:00:00-03:00";
 const TURMA_DIAS = "07 a 11/12";
-const VAGAS = "7";
 const CIDADE = "Umuarama - PR";
 const BRINDE_NOME = "curso online de Tanque de Leite";
 const BRINDE_VALOR = "R$ 459,90";
@@ -16,11 +16,11 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Curso Câmara Fria Presencial em Umuarama-PR: 07 a 11/12, 7 vagas + brinde de R$ 459,90" },
-      { name: "description", content: "Turma de 07 a 11/12 em Umuarama - PR, com alojamento na escola e apenas 7 vagas. De brinde, o curso online de Tanque de Leite (R$ 459,90) com acesso por 2 anos." },
+      { title: `Curso Câmara Fria Presencial em Umuarama-PR: 07 a 11/12, ${VAGAS} vagas + brinde de R$ 459,90` },
+      { name: "description", content: `Turma de 07 a 11/12 em Umuarama - PR, com alojamento na escola e apenas ${VAGAS} vagas. De brinde, o curso online de Tanque de Leite (R$ 459,90) com acesso por 2 anos.` },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Curso Câmara Fria Presencial em Umuarama-PR: 07 a 11/12, só 7 vagas + bônus de R$ 459,90" },
-      { property: "og:description", content: "Aulas em Umuarama - PR com alojamento na escola. Turma de 07 a 11/12 com apenas 7 vagas e brinde: curso online de Tanque de Leite no valor de R$ 459,90, com acesso por 2 anos." },
+      { property: "og:title", content: `Curso Câmara Fria Presencial em Umuarama-PR: 07 a 11/12, só ${VAGAS} vagas + bônus de R$ 459,90` },
+      { property: "og:description", content: `Aulas em Umuarama - PR com alojamento na escola. Turma de 07 a 11/12 com apenas ${VAGAS} vagas e brinde: curso online de Tanque de Leite no valor de R$ 459,90, com acesso por 2 anos.` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
